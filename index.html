@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIWPREMIUM App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Prompt', sans-serif; background-color: #0f172a; color: #f8fafc; }
+    .glass-card { background: rgba(30, 41, 59, 0.78); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <nav class="sticky top-0 z-40 glass-card border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="nav-logo-box" class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-500 to-violet-500 flex items-center justify-center text-white text-xl shadow-lg overflow-hidden shrink-0">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 id="nav-store-name" class="font-bold text-base sm:text-xl bg-gradient-to-r from-pink-400 to-violet-300 bg-clip-text text-transparent truncate">FIWPREMIUM App</h1>
+          <p class="text-[11px] text-slate-400 truncate">แอปแท้ ราคาประหยัด ส่งไว 24 ชม.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="nav-contact-link" href="https://line.me" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm text-slate-200 transition">
+          <i class="fa-brands fa-line text-emerald-400"></i> ติดต่อร้าน
+        </a>
+        <button type="button" id="admin-toggle-btn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/30 text-xs sm:text-sm font-medium transition">
+          <i class="fa-solid fa-gear"></i>
+          <span>โหมดแอดมิน</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header id="hero-banner" class="relative overflow-hidden py-12 sm:py-16 px-4 bg-cover bg-center">
+    <div id="hero-default-gradient" class="absolute inset-0 bg-gradient-to-b from-pink-500/15 via-violet-500/5 to-transparent pointer-events-none"></div>
+    <div id="hero-cover-overlay" class="hidden absolute inset-0 bg-slate-950/70 pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-pink-500/15 border border-pink-500/30 text-pink-300 text-xs font-medium mb-4">
+        ✨ รับประกันตลอดอายุการใช้งาน • มีแอดมินดูแล
+      </span>
+      <h2 id="hero-title" class="text-2xl sm:text-4xl font-bold text-white mb-3 leading-tight">
+        รวมแอปดูหนัง ฟังเพลง และแอปพรีเมียมยอดฮิต
+      </h2>
+      <p id="hero-subtitle" class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-7">
+        เลือกแพ็กเกจที่ต้องการ โอนเงิน แจ้งสลิป แล้วรับบัญชีเข้าใช้งานได้ทันที ไม่ต้องรอคิวนาน
+      </p>
+
+      <div class="max-w-xl mx-auto space-y-4">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input type="text" id="search-input" placeholder="ค้นหาชื่อแอป เช่น Netflix, YouTube, Canva..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-800/90 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:border-pink-500 transition">
+        </div>
+
+        <div id="category-filters" class="flex flex-wrap justify-center gap-2">
+          <button type="button" data-cat="all" class="cat-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-pink-500 text-white transition">ทั้งหมด</button>
+          <button type="button" data-cat="movie" class="cat-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🎬 ดูหนัง/ซีรีส์</button>
+          <button type="button" data-cat="music" class="cat-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🎵 ฟังเพลง</button>
+          <button type="button" data-cat="design" class="cat-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🎨 ตัดต่อ/ออกแบบ</button>
+          <button type="button" data-cat="ai" class="cat-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🤖 AI & อื่นๆ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 pb-16">
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div id="empty-state" class="hidden text-center py-16">
+      <div class="text-4xl mb-3">🔍</div>
+      <p class="text-slate-400">ไม่พบแอปที่คุณค้นหา ลองเปลี่ยนคำค้นหาหรือหมวดหมู่ดูนะครับ</p>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-6 px-4 text-center text-xs text-slate-500 space-y-2">
+    <p id="footer-text">© 2026 FIWPREMIUM App • บริการแอปพรีเมียมแท้ 100%</p>
+    <button type="button" id="reset-cache-btn" class="underline text-slate-500 hover:text-slate-300">รีเซ็ตแคชข้อมูลในเครื่องนี้</button>
+  </footer>
+
+  <!-- Order Modal -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 border border-slate-700 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="modal-app-icon" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl text-white shadow overflow-hidden shrink-0"></div>
+          <div class="min-w-0">
+            <h3 id="modal-app-name" class="font-bold text-lg text-white truncate">App Name</h3>
+            <p id="modal-app-desc" class="text-xs text-slate-400 line-clamp-2">รายละเอียด</p>
+          </div>
+        </div>
+        <button type="button" id="close-order-modal-btn" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-2">1. เลือกแพ็กเกจที่ต้องการ</label>
+          <div id="modal-packages" class="space-y-2"></div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>2. ช่องทางชำระเงิน</span>
+            <span id="modal-bank-name" class="text-pink-400 font-medium">พร้อมเพย์</span>
+          </div>
+          <div class="flex items-center justify-between bg-slate-800/80 px-3 py-2 rounded-xl gap-2">
+            <div>
+              <p id="modal-account-no" class="font-mono font-bold text-base text-white">089-xxx-xxxx</p>
+              <p id="modal-account-name" class="text-[11px] text-slate-400">ชื่อบัญชี: ร้านพรีเมียม</p>
+            </div>
+            <button type="button" id="copy-acc-btn" class="px-3 py-1.5 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 text-xs font-medium transition shrink-0">
+              <i class="fa-regular fa-copy mr-1"></i>คัดลอก
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">3. ข้อมูลติดต่อกลับ / อีเมลรับสิทธิ์ (ถ้ามี)</label>
+          <input type="text" id="customer-note" placeholder="เช่น ไอดีไลน์ หรือ อีเมลสำหรับอัปเกรด..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-pink-500">
+        </div>
+
+        <div class="pt-2 space-y-2">
+          <button type="button" id="copy-summary-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 to-violet-600 hover:opacity-95 text-white font-semibold text-sm shadow-lg transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-receipt"></i> คัดลอกใบสรุปยอดส่งให้ร้าน
+          </button>
+          <a id="modal-chat-btn" href="https://line.me" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 font-medium text-xs transition flex items-center justify-center gap-2">
+            <i class="fa-brands fa-line text-sm"></i> เปิดแชทส่งสลิปให้แอดมิน
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl max-w-sm w-full p-6 border border-slate-700 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-xl mx-auto mb-3">
+        <i class="fa-solid fa-lock"></i>
+      </div>
+      <h3 class="font-bold text-lg text-white mb-1">เข้าสู่ระบบแอดมิน</h3>
+      <p class="text-xs text-slate-400 mb-4">กรอกรหัสผ่านเพื่อจัดการสินค้าและตั้งค่าร้าน (เริ่มต้น: 1234)</p>
+      <input type="password" id="admin-password-input" placeholder="พิมพ์รหัสผ่าน 1234" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-center text-white mb-3 focus:outline-none focus:border-pink-500">
+      <div class="flex gap-2">
+        <button type="button" id="cancel-admin-login-btn" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm">ยกเลิก</button>
+        <button type="button" id="submit-admin-login-btn" class="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-medium text-sm">เข้าสู่ระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="admin-panel" class="fixed inset-0 z-50 hidden bg-slate-950/95 overflow-y-auto">
+    <div class="max-w-5xl mx-auto px-4 py-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-lg bg-pink-500/20 text-pink-300 text-xs font-bold">ADMIN MODE</span>
+          <h2 class="text-xl font-bold text-white">ระบบจัดการหลังบ้าน</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="logout-admin-btn" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-medium">ออกจากโหมดแอดมิน</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button type="button" id="tab-products" class="px-4 py-2 rounded-xl bg-pink-500 text-white text-sm font-medium">📦 จัดการรายการแอป</button>
+        <button type="button" id="tab-settings" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-medium">⚙️ ตั้งค่าร้าน & รูปภาพ</button>
+      </div>
+
+      <div id="admin-tab-products" class="space-y-6">
+        <div class="glass-card rounded-2xl p-5 border border-slate-800">
+          <h3 id="form-title" class="font-bold text-base text-white mb-4">➕ เพิ่มแอปใหม่</h3>
+          <input type="hidden" id="edit-app-id">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">ชื่อแอป *</label>
+              <input type="text" id="app-name" placeholder="เช่น Netflix 4K" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">หมวดหมู่</label>
+              <select id="app-category" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+                <option value="movie">🎬 ดูหนัง/ซีรีส์</option>
+                <option value="music">🎵 ฟังเพลง</option>
+                <option value="design">🎨 ตัดต่อ/ออกแบบ</option>
+                <option value="ai">🤖 AI & อื่นๆ</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">ลิงก์รูปไอคอน / Emoji</label>
+              <input type="text" id="app-icon" value="🎬" placeholder="https://... หรือ 🎬" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">สีพื้นหลังไอคอน</label>
+              <select id="app-color" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+                <option value="from-red-500 to-rose-700">แดง (Netflix / YouTube)</option>
+                <option value="from-emerald-400 to-green-600">เขียว (Spotify / LINE)</option>
+                <option value="from-blue-500 to-indigo-700">น้ำเงิน (Disney+ / Prime)</option>
+                <option value="from-cyan-400 to-blue-600">ฟ้า (Canva)</option>
+                <option value="from-purple-500 to-pink-600">ม่วง-ชมพู (HBO / Viu)</option>
+                <option value="from-amber-400 to-orange-600">ส้ม-ทอง (VIP)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="block text-xs text-slate-400 mb-1">รายละเอียดสั้นๆ / จุดเด่น</label>
+            <input type="text" id="app-desc" placeholder="เช่น จอส่วนตัว คมชัด 4K Ultra HD ไม่ชนจอ" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+          </div>
+
+          <div class="mb-4">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs text-slate-300 font-medium">แพ็กเกจราคา</label>
+              <button type="button" id="add-pkg-btn" class="text-xs text-pink-400 hover:text-pink-300">+ เพิ่มตัวเลือกราคา</button>
+            </div>
+            <div id="packages-builder" class="space-y-2"></div>
+          </div>
+
+          <div class="flex gap-2">
+            <button type="button" id="save-product-btn" class="px-5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-sm font-semibold">💾 บันทึกข้อมูลแอป</button>
+            <button type="button" id="cancel-edit-btn" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-sm">ยกเลิกการแก้ไข</button>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border border-slate-800">
+          <h3 class="font-bold text-base text-white mb-4">รายการแอปในร้านทั้งหมด (<span id="admin-app-count">0</span>)</h3>
+          <div id="admin-products-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div id="admin-tab-settings" class="hidden glass-card rounded-2xl p-5 border border-slate-800 space-y-4">
+        <h3 class="font-bold text-base text-white mb-2">ตั้งค่าข้อมูลร้านค้า รูปภาพ และการรับชำระเงิน</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">ชื่อร้านค้า</label>
+            <input type="text" id="set-store-name" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">ลิงก์ติดต่อร้าน</label>
+            <input type="text" id="set-contact-link" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">ลิงก์รูปโลโก้ร้าน (หรือชื่อไฟล์บน GitHub)</label>
+            <input type="text" id="set-logo-url" placeholder="เช่น logo.png หรือ https://..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">ลิงก์รูปแบนเนอร์ปกด้านบน (หรือชื่อไฟล์บน GitHub)</label>
+            <input type="text" id="set-cover-url" placeholder="เช่น cover.jpg หรือ https://..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-slate-400 mb-1">หัวข้อแบนเนอร์หลัก</label>
+            <input type="text" id="set-hero-title" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-slate-400 mb-1">คำโปรยรอง</label>
+            <input type="text" id="set-hero-subtitle" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">ธนาคาร / ช่องทางรับเงิน</label>
+            <input type="text" id="set-bank-name" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">เลขบัญชี / เบอร์พร้อมเพย์</label>
+            <input type="text" id="set-account-no" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">ชื่อบัญชีรับโอน</label>
+            <input type="text" id="set-account-name" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">รหัสผ่านแอดมิน</label>
+            <input type="text" id="set-admin-pass" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white">
+          </div>
+        </div>
+        <div class="pt-2">
+          <button type="button" id="save-settings-btn" class="px-5 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white text-sm font-semibold">💾 บันทึกการตั้งค่าร้าน</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-slate-800 border border-pink-500/40 text-white text-sm shadow-xl items-center gap-2">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-msg">ดำเนินการสำเร็จ</span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'fiwShopClean_v1';
+    const defaultData = {
+      settings: {
+        storeName: "FIWPREMIUM App",
+        logoUrl: "",
+        coverUrl: "",
+        heroTitle: "รวมแอปดูหนัง ฟังเพลง และแอปพรีเมียมยอดฮิต",
+        heroSubtitle: "เลือกแพ็กเกจที่ต้องการ โอนเงิน แจ้งสลิป แล้วรับบัญชีเข้าใช้งานได้ทันที ไม่ต้องรอคิวนาน",
+        contactLink: "https://line.me",
+        bankName: "พร้อมเพย์ (PromptPay)",
+        accountNo: "089-123-4567",
+        accountName: "ชื่อบัญชีร้านของคุณ",
+        adminPass: "1234"
+      },
+      products: [
+        { id: "app_1", name: "Netflix 4K Ultra HD", category: "movie", icon: "🎬", color: "from-red-500 to-rose-700", desc: "จอส่วนตัว ล็อกโปรไฟล์ได้ คมชัดระดับ 4K", inStock: true, packages: [{ label: "7 วัน", price: 49 }, { label: "30 วัน", price: 119 }] },
+        { id: "app_2", name: "YouTube Premium", category: "music", icon: "▶️", color: "from-red-600 to-orange-600", desc: "ดูคลิปไม่มีโฆษณา ฟังเพลงปิดหน้าจอได้", inStock: true, packages: [{ label: "1 เดือน", price: 45 }, { label: "3 เดือน", price: 129 }] },
+        { id: "app_3", name: "Canva Pro", category: "design", icon: "🎨", color: "from-cyan-400 to-blue-600", desc: "ปลดล็อกเทมเพลตพรีเมียม ลบพื้นหลังได้", inStock: true, packages: [{ label: "30 วัน", price: 29 }, { label: "1 ปี", price: 159 }] }
+      ]
+    };
+
+    function cloneDefault() { return JSON.parse(JSON.stringify(defaultData)); }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefault();
+        const p = JSON.parse(raw);
+        return {
+          settings: Object.assign({}, defaultData.settings, p.settings || {}),
+          products: Array.isArray(p.products) && p.products.length ? p.products : cloneDefault().products
+        };
+      } catch (e) {
+        return cloneDefault();
+      }
+    }
+
+    let appData = loadData();
+    let currentCategory = 'all';
+    let isAdminLoggedIn = false;
+    let selectedOrderApp = null;
+    let selectedPackageIndex = 0;
+
+    function saveData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2600);
+    }
+
+    function isImageSource(str) {
+      if (!str) return false;
+      const v = str.trim();
+      return /^(https?:\/\/|data:image\/)/i.test(v) || /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(v);
+    }
+
+    function renderIcon(str, fallback = '✨') {
+      const v = (str || '').trim();
+      if (!v) return fallback;
+      if (isImageSource(v)) return `<img src="${v}" alt="img" class="w-full h-full object-cover">`;
+      if (v.includes('fa-')) return `<i class="${v}"></i>`;
+      return v;
+    }
+
+    function applySettings() {
+      const s = appData.settings;
+      document.title = s.storeName || 'FIWPREMIUM App';
+      document.getElementById('nav-store-name').textContent = s.storeName || 'FIWPREMIUM App';
+      document.getElementById('hero-title').textContent = s.heroTitle || defaultData.settings.heroTitle;
+      document.getElementById('hero-subtitle').textContent = s.heroSubtitle || defaultData.settings.heroSubtitle;
+      document.getElementById('nav-contact-link').href = s.contactLink || 'https://line.me';
+      document.getElementById('modal-chat-btn').href = s.contactLink || 'https://line.me';
+      document.getElementById('footer-text').textContent = `© 2026 ${s.storeName || 'FIWPREMIUM App'} • บริการแอปพรีเมียมแท้ 100%`;
+
+      const logoBox = document.getElementById('nav-logo-box');
+      logoBox.innerHTML = s.logoUrl && s.logoUrl.trim() ? renderIcon(s.logoUrl, '<i class="fa-solid fa-crown"></i>') : '<i class="fa-solid fa-crown"></i>';
+
+      const hero = document.getElementById('hero-banner');
+      const overlay = document.getElementById('hero-cover-overlay');
+      const grad = document.getElementById('hero-default-gradient');
+      if (s.coverUrl && isImageSource(s.coverUrl)) {
+        hero.style.backgroundImage = `url('${s.coverUrl.trim()}')`;
+        overlay.classList.remove('hidden');
+        grad.classList.add('hidden');
+      } else {
+        hero.style.backgroundImage = '';
+        overlay.classList.add('hidden');
+        grad.classList.remove('hidden');
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const empty = document.getElementById('empty-state');
+      const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
+      const list = appData.products.filter(p => (currentCategory === 'all' || p.category === currentCategory) && (p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(app => {
+        const minP = app.packages.length ? Math.min(...app.packages.map(x => Number(x.price) || 0)) : 0;
+        const preview = app.packages.slice(0, 2).map(x => `${x.label} ${x.price}.-`).join(' • ');
+        return `
+          <div class="glass-card rounded-3xl p-5 flex flex-col justify-between hover:border-pink-500/40 transition">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${app.color} flex items-center justify-center text-2xl text-white shadow-lg overflow-hidden shrink-0">${renderIcon(app.icon)}</div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-medium ${app.inStock ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'}">${app.inStock ? '● พร้อมส่ง' : '● สินค้าหมด'}</span>
+              </div>
+              <h3 class="font-bold text-lg text-white mb-1">${app.name}</h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-4 line-clamp-2">${app.desc}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-800/80">
+              <p class="text-[11px] text-slate-400 mb-3 truncate">${preview}</p>
+              <div class="flex items-center justify-between gap-2">
+                <div><span class="text-[11px] text-slate-400 block">เริ่มต้นเพียง</span><span class="text-xl font-bold text-pink-400">฿${minP}</span></div>
+                <button type="button" data-order-id="${app.id}" ${!app.inStock ? 'disabled' : ''} class="order-btn px-4 py-2.5 rounded-xl text-xs font-semibold transition ${app.inStock ? 'bg-gradient-to-r from-pink-500 to-violet-600 text-white shadow-md' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">${app.inStock ? 'สั่งซื้อเลย' : 'หมดชั่วคราว'}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.order-btn').forEach(btn => {
+        btn.addEventListener('click', () => openOrderModal(btn.dataset.orderId));
+      });
+    }
+
+    function openOrderModal(id) {
+      const app = appData.products.find(x => x.id === id);
+      if (!app) return;
+      selectedOrderApp = app;
+      selectedPackageIndex = 0;
+      const box = document.getElementById('modal-app-icon');
+      box.className = `w-12 h-12 rounded-2xl bg-gradient-to-br ${app.color} flex items-center justify-center text-2xl text-white shadow overflow-hidden shrink-0`;
+      box.innerHTML = renderIcon(app.icon);
+      document.getElementById('modal-app-name').textContent = app.name;
+      document.getElementById('modal-app-desc').textContent = app.desc;
+      document.getElementById('modal-bank-name').textContent = appData.settings.bankName;
+      document.getElementById('modal-account-no').textContent = appData.settings.accountNo;
+      document.getElementById('modal-account-name').textContent = `ชื่อบัญชี: ${appData.settings.accountName}`;
+      renderModalPkgs();
+      const m = document.getElementById('order-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function renderModalPkgs() {
+      const c = document.getElementById('modal-packages');
+      c.innerHTML = selectedOrderApp.packages.map((p, i) => `
+        <div data-pkg-idx="${i}" class="pkg-choice cursor-pointer p-3 rounded-xl border transition flex items-center justify-between ${i === selectedPackageIndex ? 'bg-pink-500/15 border-pink-500 text-white' : 'bg-slate-800/60 border-slate-700 text-slate-300'}">
+          <span class="text-sm font-medium">${p.label}</span>
+          <span class="font-bold text-pink-400">฿${p.price}</span>
+        </div>
+      `).join('');
+      c.querySelectorAll('.pkg-choice').forEach(el => {
+        el.addEventListener('click', () => {
+          selectedPackageIndex = Number(el.dataset.pkgIdx);
+          renderModalPkgs();
+        });
+      });
+    }
+
+    function openAdminLogin() {
+      if (isAdminLoggedIn) { openAdminPanel(); return; }
+      const inp = document.getElementById('admin-password-input');
+      inp.value = '';
+      const m = document.getElementById('admin-login-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => inp.focus(), 50);
+    }
+
+    function closeAdminLogin() {
+      const m = document.getElementById('admin-login-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function verifyAdmin() {
+      const val = document.getElementById('admin-password-input').value.trim();
+      if (val === String(appData.settings.adminPass || '1234').trim()) {
+        isAdminLoggedIn = true;
+        closeAdminLogin();
+        openAdminPanel();
+        showToast('เข้าสู่ระบบแอดมินสำเร็จ');
+      } else {
+        showToast('รหัสผ่านไม่ถูกต้อง (เริ่มต้นคือ 1234)');
+      }
+    }
+
+    function openAdminPanel() {
+      document.getElementById('admin-panel').classList.remove('hidden');
+      loadSettingsForm();
+      renderAdminList();
+      if (!document.getElementById('packages-builder').children.length) addPkgRow('30 วัน', '99');
+    }
+
+    function addPkgRow(label = '', price = '') {
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-2 pkg-row';
+      row.innerHTML = `
+        <input type="text" placeholder="ระยะเวลา เช่น 30 วัน" value="${label}" class="pkg-label flex-1 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+        <input type="number" placeholder="ราคา" value="${price}" class="pkg-price w-28 px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-white">
+        <button type="button" class="rm-pkg px-2.5 py-2 rounded-xl bg-rose-500/20 text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>
+      `;
+      row.querySelector('.rm-pkg').addEventListener('click', () => row.remove());
+      document.getElementById('packages-builder').appendChild(row);
+    }
+
+    function saveProduct() {
+      const editId = document.getElementById('edit-app-id').value;
+      const name = document.getElementById('app-name').value.trim();
+      const category = document.getElementById('app-category').value;
+      const icon = document.getElementById('app-icon').value.trim() || '✨';
+      const color = document.getElementById('app-color').value;
+      const desc = document.getElementById('app-desc').value.trim();
+      if (!name) { showToast('กรุณากรอกชื่อแอป'); return; }
+      const packages = [];
+      document.querySelectorAll('.pkg-row').forEach(r => {
+        const l = r.querySelector('.pkg-label').value.trim();
+        const pr = Number(r.querySelector('.pkg-price').value);
+        if (l && pr > 0) packages.push({ label: l, price: pr });
+      });
+      if (!packages.length) { showToast('กรุณาเพิ่มแพ็กเกจราคา'); return; }
+      if (editId) {
+        const idx = appData.products.findIndex(x => x.id === editId);
+        if (idx !== -1) appData.products[idx] = Object.assign({}, appData.products[idx], { name, category, icon, color, desc, packages });
+      } else {
+        appData.products.unshift({ id: 'app_' + Date.now(), name, category, icon, color, desc, inStock: true, packages });
+      }
+      saveData();
+      resetProdForm();
+      renderAdminList();
+      renderProducts();
+      showToast('บันทึกข้อมูลแอปแล้ว');
+    }
+
+    function resetProdForm() {
+      document.getElementById('form-title').textContent = '➕ เพิ่มแอปใหม่';
+      document.getElementById('edit-app-id').value = '';
+      document.getElementById('app-name').value = '';
+      document.getElementById('app-icon').value = '🎬';
+      document.getElementById('app-desc').value = '';
+      document.getElementById('packages-builder').innerHTML = '';
+      addPkgRow('30 วัน', '99');
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    function renderAdminList() {
+      document.getElementById('admin-app-count').textContent = appData.products.length;
+      const box = document.getElementById('admin-products-list');
+      box.innerHTML = appData.products.map(app => `
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${app.color} flex items-center justify-center text-lg text-white overflow-hidden shrink-0">${renderIcon(app.icon)}</div>
+            <div><h4 class="font-semibold text-sm text-white">${app.name}</h4><p class="text-xs text-slate-400">${app.packages.map(p => `${p.label} (${p.price}.-)`).join(' | ')}</p></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-del-id="${app.id}" class="del-prod px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs">ลบ</button>
+          </div>
+        </div>
+      `).join('');
+      box.querySelectorAll('.del-prod').forEach(b => {
+        b.addEventListener('click', () => {
+          appData.products = appData.products.filter(x => x.id !== b.dataset.delId);
+          saveData();
+          renderAdminList();
+          renderProducts();
+          showToast('ลบรายการแล้ว');
+        });
+      });
+    }
+
+    function loadSettingsForm() {
+      const s = appData.settings;
+      document.getElementById('set-store-name').value = s.storeName || '';
+      document.getElementById('set-contact-link').value = s.contactLink || '';
+      document.getElementById('set-logo-url').value = s.logoUrl || '';
+      document.getElementById('set-cover-url').value = s.coverUrl || '';
+      document.getElementById('set-hero-title').value = s.heroTitle || '';
+      document.getElementById('set-hero-subtitle').value = s.heroSubtitle || '';
+      document.getElementById('set-bank-name').value = s.bankName || '';
+      document.getElementById('set-account-no').value = s.accountNo || '';
+      document.getElementById('set-account-name').value = s.accountName || '';
+      document.getElementById('set-admin-pass').value = s.adminPass || '1234';
+    }
+
+    function saveSettings() {
+      appData.settings = {
+        storeName: document.getElementById('set-store-name').value.trim() || 'FIWPREMIUM App',
+        contactLink: document.getElementById('set-contact-link').value.trim() || 'https://line.me',
+        logoUrl: document.getElementById('set-logo-url').value.trim(),
+        coverUrl: document.getElementById('set-cover-url').value.trim(),
+        heroTitle: document.getElementById('set-hero-title').value.trim(),
+        heroSubtitle: document.getElementById('set-hero-subtitle').value.trim(),
+        bankName: document.getElementById('set-bank-name').value.trim(),
+        accountNo: document.getElementById('set-account-no').value.trim(),
+        accountName: document.getElementById('set-account-name').value.trim(),
+        adminPass: document.getElementById('set-admin-pass').value.trim() || '1234'
+      };
+      saveData();
+      applySettings();
+      showToast('บันทึกการตั้งค่าร้านและรูปภาพเรียบร้อย');
+    }
+
+    document.getElementById('admin-toggle-btn').addEventListener('click', openAdminLogin);
+    document.getElementById('cancel-admin-login-btn').addEventListener('click', closeAdminLogin);
+    document.getElementById('submit-admin-login-btn').addEventListener('click', verifyAdmin);
+    document.getElementById('admin-password-input').addEventListener('keydown', e => { if (e.key === 'Enter') verifyAdmin(); });
+    document.getElementById('logout-admin-btn').addEventListener('click', () => { isAdminLoggedIn = false; document.getElementById('admin-panel').classList.add('hidden'); renderProducts(); });
+    document.getElementById('tab-products').addEventListener('click', () => {
+      document.getElementById('admin-tab-products').classList.remove('hidden');
+      document.getElementById('admin-tab-settings').classList.add('hidden');
+      document.getElementById('tab-products').className = 'px-4 py-2 rounded-xl bg-pink-500 text-white text-sm font-medium';
+      document.getElementById('tab-settings').className = 'px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-medium';
+    });
+    document.getElementById('tab-settings').addEventListener('click', () => {
+      document.getElementById('admin-tab-products').classList.add('hidden');
+      document.getElementById('admin-tab-settings').classList.remove('hidden');
+      document.getElementById('tab-settings').className = 'px-4 py-2 rounded-xl bg-pink-500 text-white text-sm font-medium';
+      document.getElementById('tab-products').className = 'px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-medium';
+    });
+    document.getElementById('add-pkg-btn').addEventListener('click', () => addPkgRow('', ''));
+    document.getElementById('save-product-btn').addEventListener('click', saveProduct);
+    document.getElementById('cancel-edit-btn').addEventListener('click', resetProdForm);
+    document.getElementById('save-settings-btn').addEventListener('click', saveSettings);
+    document.getElementById('search-input').addEventListener('input', renderProducts);
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = b.dataset.cat === currentCategory
+            ? 'cat-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-pink-500 text-white transition'
+            : 'cat-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+        });
+        renderProducts();
+      });
+    });
+    document.getElementById('close-order-modal-btn').addEventListener('click', () => {
+      const m = document.getElementById('order-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+    document.getElementById('copy-acc-btn').addEventListener('click', () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(appData.settings.accountNo).catch(() => {});
+      showToast('คัดลอกเลขบัญชีแล้ว');
+    });
+    document.getElementById('copy-summary-btn').addEventListener('click', () => {
+      if (!selectedOrderApp) return;
+      const pkg = selectedOrderApp.packages[selectedPackageIndex];
+      const note = document.getElementById('customer-note').value.trim();
+      const txt = `สั่งซื้อ ${selectedOrderApp.name} (${pkg.label}) ราคา ${pkg.price} บาท` + (note ? ` - ${note}` : '');
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      showToast('คัดลอกใบสรุปยอดแล้ว');
+    });
+    document.getElementById('reset-cache-btn').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      appData = cloneDefault();
+      currentCategory = 'all';
+      applySettings();
+      renderProducts();
+      showToast('รีเซ็ตข้อมูลในเครื่องแล้ว');
+    });
+
+    applySettings();
+    renderProducts();
+  </script>
+</body>
+</html>
